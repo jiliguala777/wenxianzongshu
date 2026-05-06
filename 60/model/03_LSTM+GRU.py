@@ -4,9 +4,9 @@ import os
 os.environ["TF_ENABLE_ONEDNN_OPTS"] = "0"
 
 import numpy as np
-import pandas as pd
 import tensorflow as tf
 from sklearn.preprocessing import MinMaxScaler
+import pandas as pd
 from tensorflow.keras.callbacks import EarlyStopping, ReduceLROnPlateau, TerminateOnNaN
 from tensorflow.keras.layers import Dense, Dropout, GRU, Input, LSTM, Bidirectional
 from tensorflow.keras.models import Sequential
@@ -47,13 +47,18 @@ def split_train_validation(X_train, y_train, validation_split):
     split_idx = len(X_train) - val_size
     return X_train[:split_idx], X_train[split_idx:], y_train[:split_idx], y_train[split_idx:]
 
-def prepare_dataset(data_path=None, max_rows=DEFAULT_MAX_ROWS, window_size=DEFAULT_WINDOW_SIZE):
+def prepare_dataset(data_path=None, max_rows=DEFAULT_MAX_ROWS, window_size=DEFAULT_WINDOW_SIZE, smooth_window=5):
     df, resolved_path = load_base_dataframe(data_path, max_rows=max_rows, interpolate_nans=True)
     
     feature_cols = get_feature_cols(resolved_path)
     
     input_values = df[feature_cols + [TARGET_COL]].to_numpy(dtype=np.float32, copy=True)
     target_values = df[TARGET_COL].to_numpy(dtype=np.float32, copy=True).reshape(-1, 1)
+
+    # 滑动平均平滑：对输入特征做 rolling mean 降噪
+    if smooth_window > 1:
+        input_df = pd.DataFrame(input_values)
+        input_values = input_df.rolling(window=smooth_window, min_periods=1, center=True).mean().to_numpy(dtype=np.float32)
 
     scaler_X = MinMaxScaler(feature_range=(0, 1))
     input_scaled = scaler_X.fit_transform(input_values).astype(np.float32)
@@ -104,7 +109,7 @@ def train_and_evaluate(
     learning_rate=3e-4,
     clipnorm=1.0,
     loss="mse",
-    early_stopping_patience=10,
+    early_stopping_patience=15,
     lr_patience=2,
     min_lr=1e-5,
 ):
@@ -194,7 +199,7 @@ def train_and_evaluate(
     }
 
 def build_arg_parser():
-    parser = argparse.ArgumentParser(description="Remote training for LSTM+GRU model.")
+    parser = argparse.ArgumentParser(description="Local training for LSTM+GRU model.")
     parser.add_argument("--data", default=None, help="Path to input xlsx file.")
     parser.add_argument("--output_dir", default="output_excel", help="Output directory.")
     parser.add_argument("--max_rows", type=int, default=DEFAULT_MAX_ROWS, help="Maximum number of rows to use. Use -1 for all rows.")
@@ -219,7 +224,7 @@ def main():
         learning_rate=args.learning_rate,
         lr_patience=args.lr_patience,
         save_outputs=True,
-        verbose=1,
+        verbose=2,
     )
 
     print(f"Data file: {results['data_path']}")

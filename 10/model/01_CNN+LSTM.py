@@ -29,7 +29,7 @@ from model_utils import (
 
 SEED = 42
 DEFAULT_WINDOW_SIZE = 60
-DEFAULT_EPOCHS = 40
+DEFAULT_EPOCHS = 80
 DEFAULT_BATCH_SIZE = 128
 MODEL_PREFIX = "01_CNN_LSTM"
 MODEL_TITLE = "CNN+LSTM Prediction Results"
@@ -48,7 +48,7 @@ def split_train_validation(X_train, y_train, validation_split):
     split_idx = len(X_train) - val_size
     return X_train[:split_idx], X_train[split_idx:], y_train[:split_idx], y_train[split_idx:]
 
-def prepare_dataset(data_path=None, max_rows=DEFAULT_MAX_ROWS, window_size=DEFAULT_WINDOW_SIZE):
+def prepare_dataset(data_path=None, max_rows=DEFAULT_MAX_ROWS, window_size=DEFAULT_WINDOW_SIZE, smooth_window=5):
     df, resolved_path = load_base_dataframe(data_path, max_rows=max_rows)
     
     feature_cols = get_feature_cols(resolved_path)
@@ -56,13 +56,17 @@ def prepare_dataset(data_path=None, max_rows=DEFAULT_MAX_ROWS, window_size=DEFAU
     input_values = df[feature_cols + [TARGET_COL]].to_numpy(dtype=np.float32, copy=True)
     target_values = df[TARGET_COL].to_numpy(dtype=np.float32, copy=True).reshape(-1, 1)
 
+    # 滑动平均平滑：对输入特征做 rolling mean 降噪
+    if smooth_window > 1:
+        input_df = pd.DataFrame(input_values)
+        input_values = input_df.rolling(window=smooth_window, min_periods=1, center=True).mean().to_numpy(dtype=np.float32)
+
     scaler_X = MinMaxScaler(feature_range=(0, 1))
     input_scaled = scaler_X.fit_transform(input_values).astype(np.float32)
     input_scaled = np.clip(input_scaled, 0.0, 1.0)
 
     scaler_y = StandardScaler()
-    y_log = np.log1p(np.maximum(target_values[window_size:], 0.0))
-    y_scaled = scaler_y.fit_transform(y_log).astype(np.float32)
+    y_scaled = scaler_y.fit_transform(target_values[window_size:]).astype(np.float32)
 
     X_scaled = create_sequence_view(input_scaled, window_size).astype(np.float32, copy=False)
     return df, resolved_path, X_scaled, y_scaled, scaler_y
@@ -70,11 +74,11 @@ def prepare_dataset(data_path=None, max_rows=DEFAULT_MAX_ROWS, window_size=DEFAU
 def build_model(
     ntimesteps,
     nfeatures,
-    conv_filters=32,
+    conv_filters=64,
     kernel_size=5,
     pool_size=2,
-    lstm_units_1=64,
-    lstm_units_2=32,
+    lstm_units_1=128,
+    lstm_units_2=64,
     dropout=0.2,
     learning_rate=5e-4,
     clipnorm=1.0,
@@ -95,10 +99,8 @@ def build_model(
     return model
 
 def inverse_transform_outputs(scaler_y, y_scaled, y_pred_scaled):
-    y_pred_log = scaler_y.inverse_transform(y_pred_scaled)
-    y_true_log = scaler_y.inverse_transform(y_scaled)
-    y_pred = np.expm1(y_pred_log)
-    y_true = np.expm1(y_true_log)
+    y_pred = scaler_y.inverse_transform(y_pred_scaled)
+    y_true = scaler_y.inverse_transform(y_scaled)
     y_pred = np.clip(y_pred, 0.0, None)
     return y_true, y_pred
 
@@ -113,16 +115,16 @@ def train_and_evaluate(
     train_ratio=0.8,
     verbose=1,
     save_outputs=True,
-    conv_filters=32,
+    conv_filters=64,
     kernel_size=5,
     pool_size=2,
-    lstm_units_1=64,
-    lstm_units_2=32,
+    lstm_units_1=128,
+    lstm_units_2=64,
     dropout=0.2,
     learning_rate=5e-4,
     clipnorm=1.0,
     early_stopping_patience=10,
-    lr_patience=2,
+    lr_patience=5,
     min_lr=1e-5,
 ):
     np.random.seed(SEED)
@@ -206,7 +208,7 @@ def train_and_evaluate(
     }
 
 def build_arg_parser():
-    parser = argparse.ArgumentParser(description="Remote training for CNN+LSTM model.")
+    parser = argparse.ArgumentParser(description="Local training for CNN+LSTM model.")
     parser.add_argument("--data", default=None, help="Path to input xlsx file.")
     parser.add_argument("--output_dir", default="output_excel", help="Output directory.")
     parser.add_argument("--max_rows", type=int, default=DEFAULT_MAX_ROWS, help="Maximum number of rows to use. Use -1 for all rows.")
@@ -214,7 +216,7 @@ def build_arg_parser():
     parser.add_argument("--batch_size", type=int, default=DEFAULT_BATCH_SIZE, help="Batch size.")
     parser.add_argument("--epochs", type=int, default=DEFAULT_EPOCHS, help="Epochs.")
     parser.add_argument("--learning_rate", type=float, default=5e-4, help="Learning rate.")
-    parser.add_argument("--lr_patience", type=int, default=2, help="LR patience.")
+    parser.add_argument("--lr_patience", type=int, default=5, help="LR patience.")
     parser.add_argument("--kernel_size", type=int, default=5, help="Kernel size.")
     return parser
 

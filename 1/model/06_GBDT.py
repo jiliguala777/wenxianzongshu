@@ -31,8 +31,14 @@ def main():
         default=DEFAULT_MAX_ROWS,
         help="Maximum number of rows to use. Use -1 for all rows.",
     )
-    parser.add_argument("--window_size", type=int, default=60, help="Window size (lag steps).")
+    parser.add_argument("--window_size", type=int, default=60, help="Window size")
+    parser.add_argument("--batch_size", type=int, default=128, help="Batch size")
+    parser.add_argument("--epochs", type=int, default=40, help="Epochs")
     args = parser.parse_args()
+    global WINDOW_SIZE, BATCH_SIZE, EPOCHS
+    WINDOW_SIZE = args.window_size
+    BATCH_SIZE = args.batch_size
+    EPOCHS = args.epochs
 
     np.random.seed(SEED)
     output_dir = ensure_output_dir(args.output_dir)
@@ -68,6 +74,7 @@ def main():
     save_prediction_csv(y_test, y_test_pred, output_dir, prefix)
     save_metrics_csv(train_metrics, test_metrics, output_dir, prefix)
     save_prediction_plot(y_test, y_test_pred, output_dir, prefix, "GBDT Prediction Results")
+    print(f"Done. Outputs saved to: {output_dir}")
 
 
 if __name__ == "__main__":

@@ -29,7 +29,7 @@ from model_utils import (
 SEED = 42
 DEFAULT_WINDOW_SIZE = 60
 DEFAULT_BATCH_SIZE = 128
-DEFAULT_EPOCHS = 40
+DEFAULT_EPOCHS = 80
 MODEL_PREFIX = "02_CNN_GRU"
 MODEL_TITLE = "CNN+GRU Prediction Results"
 
@@ -58,7 +58,7 @@ def prepare_dataset(data_path=None, max_rows=DEFAULT_MAX_ROWS, window_size=DEFAU
     scaler_X = StandardScaler()
     input_scaled = scaler_X.fit_transform(input_values).astype(np.float32)
 
-    scaler_y = MinMaxScaler(feature_range=(0, 1))
+    scaler_y = StandardScaler()
     y_scaled = scaler_y.fit_transform(target_values[window_size:]).astype(np.float32)
 
     X_scaled = create_sequence_view(input_scaled, window_size).astype(np.float32, copy=False)
@@ -72,20 +72,20 @@ def build_model(
     conv_filters_3=64,
     kernel_size=8,
     pool_size=2,
-    gru_units=64,
+    gru_units=128,
     dropout=0.0641,
-    learning_rate=1e-3,
+    learning_rate=5e-4,
     clipnorm=1.0,
 ):
     model = Sequential([
         Input(shape=(ntimesteps, nfeatures)),
-        Conv1D(filters=conv_filters_1, kernel_size=kernel_size, activation="relu"),
-        Conv1D(filters=conv_filters_2, kernel_size=kernel_size, activation="relu"),
-        Conv1D(filters=conv_filters_3, kernel_size=kernel_size, activation="relu"),
+        Conv1D(filters=conv_filters_1, kernel_size=kernel_size, activation="relu", padding="same"),
+        Conv1D(filters=conv_filters_2, kernel_size=kernel_size, activation="relu", padding="same"),
+        Conv1D(filters=conv_filters_3, kernel_size=kernel_size, activation="relu", padding="same"),
         MaxPooling1D(pool_size=pool_size),
         GRU(gru_units),
         Dropout(dropout),
-        Dense(1, activation="sigmoid"),
+        Dense(1),
     ])
     model.compile(optimizer=Adam(learning_rate=learning_rate, clipnorm=clipnorm), loss="mse", metrics=["mae"])
     return model
@@ -106,9 +106,9 @@ def train_and_evaluate(
     conv_filters_3=64,
     kernel_size=None,
     pool_size=2,
-    gru_units=64,
+    gru_units=128,
     dropout=0.0641,
-    learning_rate=1e-3,
+    learning_rate=5e-4,
     clipnorm=1.0,
     early_stopping_patience=10,
     lr_patience=2,
@@ -197,14 +197,14 @@ def train_and_evaluate(
     }
 
 def build_arg_parser():
-    parser = argparse.ArgumentParser(description="Remote training for CNN+GRU model.")
+    parser = argparse.ArgumentParser(description="Local training for CNN+GRU model.")
     parser.add_argument("--data", default=None, help="Path to input xlsx file.")
     parser.add_argument("--output_dir", default="output_excel", help="Output directory.")
     parser.add_argument("--max_rows", type=int, default=DEFAULT_MAX_ROWS, help="Maximum number of rows to use. Use -1 for all rows.")
     parser.add_argument("--window_size", type=int, default=DEFAULT_WINDOW_SIZE, help="Window size.")
     parser.add_argument("--batch_size", type=int, default=DEFAULT_BATCH_SIZE, help="Batch size.")
     parser.add_argument("--epochs", type=int, default=DEFAULT_EPOCHS, help="Epochs.")
-    parser.add_argument("--learning_rate", type=float, default=1e-3, help="Learning rate.")
+    parser.add_argument("--learning_rate", type=float, default=5e-4, help="Learning rate.")
     parser.add_argument("--lr_patience", type=int, default=2, help="Patience for LR reduction.")
     parser.add_argument("--kernel_size", type=int, default=None, help="Kernel size for CNN.")
     return parser
@@ -223,7 +223,7 @@ def main():
         lr_patience=args.lr_patience,
         kernel_size=args.kernel_size,
         save_outputs=True,
-        verbose=1,
+        verbose=2,
     )
 
     print(f"Data file: {results['data_path']}")
