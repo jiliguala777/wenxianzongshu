@@ -1,0 +1,925 @@
+Journal of Building Engineering 61 (2022) 105316
+Available online 24 September 2022
+2352-7102/© 2022 Elsevier Ltd. All rights reserved.
+Building thermal load prediction using deep learning method 
+considering time-shifting correlation in feature variables 
+Ruixin Lv, Zhongyuan Yuan *, Bo Lei, Jiacheng Zheng, Xiujing Luo 
+School of Mechanical Engineering, Southwest Jiaotong University, Chengdu, China   
+A R T I C L E  I N F O   
+Keywords: 
+Heating load prediction 
+Deep learning 
+Model inputs selection 
+Time-delay effect 
+A B S T R A C T   
+Building thermal load prediction is of great significance for energy conservation in HVAC sys­
+tems. Due to the visible and complicated time delay between influencing factors and building 
+thermal load, ensuring the consistency of time variation between feature variables and load in 
+prediction is challenging. In this paper, the time-shifting correlation of feature variables to 
+building thermal load was quantified, and the bidirectional network structure was introduced to 
+develop prediction models to solve the forecasting delay issue of algorithms. The performance of 
+four load prediction models was compared using measured data obtained from a railway station 
+in Tibet to discuss the superiority of bidirectional network structure in building thermal load 
+prediction based on deep learning method. The results show that long short-term memory (LSTM) 
+and gated recurrent unit (GRU) models have significant prediction delays, while bidirectional 
+long short-term memory (Bi-LSTM) and bidirectional gated recurrent unit (Bi-GRU) models do 
+not, which indicates the bidirectional network structural characteristics can better capture the 
+trend of thermal load variations in time. Moreover, Bi-GRU has the best performance, with all 
+prediction relative errors being less than 1%, which demonstrates that Bi-GRU has a great 
+advantage in building thermal load prediction. In addition, the performance of seven feature 
+variable sets was compared to further demonstrate the convincingness of time-shifting correlation 
+analysis between parameters. The results show that the proposed quantitative time-shifting cor­
+relation analysis method can evidently solve the time-dependent problem of feature variables in 
+building thermal prediction. Finally, we also discussed the impact of prediction horizon on pre­
+diction accuracy, which illustrates the 15-min forecast interval is more suitable for ultra-short- 
+term building load prediction.  
+Nomenclature 
+Ho 
+outdoor relative humidity [%] 
+H1 
+influencing factors related to outdoor relative humidity [%] 
+L1 
+influencing factors related to heating load [W] 
+* Corresponding author. 
+E-mail address: zhongyuan.yuan@home.swjtu.edu.cn (Z. Yuan).  
+Contents lists available at ScienceDirect 
+Journal of Building Engineering 
+journal homepage: www.elsevier.com/locate/jobe 
+https://doi.org/10.1016/j.jobe.2022.105316 
+Received 30 May 2022; Received in revised form 3 September 2022; Accepted 20 September 2022   
+Journal of Building Engineering 61 (2022) 105316
+2
+1. Introduction 
+China’s energy consumption in the building operation stage is 1.03 billion tce in 2019, which accounts for 46.1% of the total 
+building energy consumption, with HVAC systems taking account for more than half of the building’s energy consumption during the 
+operation stage [1]. Optimized energy dispatch and advanced control strategies are considered as effective ways to reduce energy 
+consumption of HVAC system, and load prediction is a key component of such technologies [2]. 
+Dynamic, complex, and nonlinear characteristics of building loads make load prediction difficult. Existing load prediction ap­
+proaches can be categorized into three types: physics-based white-box models, data-based black-box models and gray-box models in 
+between. The establishment of the white-box model can be based on some commercial software such as EnergyPlus and TRNSYS. 
+However, this requires a full understanding of the design details of the building, and it is very time-consuming. Moreover, the results 
+are not necessarily accurate and reliable [3]. The gray-box model simplifies the building thermal process, and the resistance and 
+capacity (RC) model is commonly used. Because the RC model needs to measure many internal building parameters to identify the 
+values of Rs and Cs, it is unsuitable for load prediction [4]. With the widespread deployment of building automation systems (BAS) and 
+the Internet of Things (IoT) in buildings, real-time data on equipment, indoor and outdoor environmental parameters can be collected 
+through sensors and other sources. This makes it easy to apply data-driven models to energy dispatch and system control. Due to the 
+advantages of simplicity, low cost and no dependence on prior knowledge, the data-driven model is more outstanding than other 
+models in terms of performance [5]. At present, the more popular black-box models for load prediction include artificial neural 
+networks (ANN) [6,7], autoregressive methods [8], support vector machine (SVM) [9], tree-based algorithms [10,11], extreme 
+learning machine (ELM) [12], and deep learning algorithms [13,14]. 
+Deep learning algorithms have been widely applied in load prediction in recent years owing to their ability to accomplish more 
+accurate feature extraction and model structure [15]. Deep learning algorithms that are commonly used include generative adversarial 
+network (GAN) [16], extreme gradient boosting (XGB) [13], deep belief network (DBN) [17], and long short-term memory (LSTM) 
+[18]. LSTM is an improved structure of recurrent neural networks (RNN) and it is well suited to processing time-series data which the 
+input and output parameters of load prediction models are. Therefore, LSTM and its variants, including bidirectional long short-term 
+memory (Bi-LSTM), gated recurrent unit (GRU), and bidirectional gated recurrent unit (Bi-GRU) are often employed to construct load 
+prediction models. Wang et al. compared 12 data-driven load prediction models, including 2 deep learning, 7 shallow learning, and 3 
+heuristic methods, and found LSTM performed best in short-term prediction (1 h ahead) [4]. Song et al. proposed a spatiotemporal 
+hybrid convolution neural network long-short term memory (CNN-LSTM) model to predict the heating load of heat exchange stations 
+and compared its performance with SVM, extra tree regression (ETR), random forest regression (RFR), gradient boosting regression 
+(GBR) and multiple layer perception (MLP). The results show the proposed CNN-LSTM algorithm has evident accuracy advantages and 
+the MAPE evaluation indexes are distributed between 3.1% and 4.1% [15]. Somu et al. compared and evaluated autoregressive in­
+tegrated moving average (ARIMA), DBN, SVR and an improved LSTM algorithm, and found LSTM algorithm performed well in energy 
+consumption prediction [18]. 
+Optimizing the selection of input variables is a prerequisite for the establishment of building load prediction models and plays a key 
+role in enhancing model prediction accuracy [19,20]. However, the explanation of feature selection in previous papers related to load 
+rp 
+Pearson correlation coefficient [−] 
+Sr 
+global horizontal solar radiation [W/m2] 
+To 
+outdoor dry-bulb temperature [◦C] 
+T1 
+influencing factors related to outdoor dry-bulb temperature [◦C] 
+T2 
+influencing factors related to outdoor dry-bulb temperature [◦C] 
+Op 
+occupancy [−] 
+Ws 
+speed of wind [m/s] 
+Wd 
+direction of wind [−] 
+Abbreviations 
+APE 
+absolute percentage error 
+Bi-GRU 
+bidirectional gated recurrent unit 
+Bi-LSTM bidirectional long short-term memory 
+GRU 
+gated recurrent unit 
+LSTM 
+long short-term memory 
+MAE 
+mean absolute error 
+MAPE 
+mean absolute percentage error 
+PACF 
+partial auto-correlation function 
+PCA 
+principal component analysis 
+PRCC 
+Pearson correlation coefficient 
+RMSE 
+root mean square error 
+WTC 
+wavelet coherence  
+R. Lv et al.                                                                                                                                                                                                              
+Journal of Building Engineering 61 (2022) 105316
+3
+prediction was often insufficiently thorough. A variety of indoor and outdoor factors influence building loads, making feature selection 
+difficult. Too many or too few model features will reduce the accuracy of the prediction, and redundant or repeated feature selection 
+will also affect the speed of calculation. Furthermore, the influence of indoor and outdoor factors on the building load generally has a 
+time delay. Therefore, it is critical to determine the time domain of the impact of input parameters on building load [21]. Correlation 
+analysis (CA), principal component analysis (PCA), and wavelet decomposition and reconstruction (WD) are commonly employed to 
+acquire suitable model inputs, however it is difficult for them to judge the time-shifting effect of input parameters [19]. 
+The data collection interval generally limits the time horizon of load prediction, which is mostly in hours in the current paper [22]. 
+Based on the time horizon of prediction, load prediction is usually classified as short-term prediction and ultra-short-term prediction, 
+predicting building load one day (i.e., 24 h) in advance and 1 h in advance, respectively. The short-term load prediction model is 
+intended to formulate a control strategy for the next day, and the ultra-short-term load prediction model can help managers adjust the 
+operating state of the air conditioning system for the next hour [23]. Load prediction is essential for control system optimization, 
+particularly model predictive control (MPC). Due to different control intervals, the advance time of load prediction also varies 
+accordingly. In the current study, the time scale of the air conditioning control system varies from 15 min to 24 h [24]. Therefore, load 
+prediction 1 h in advance is sometimes not sufficient for more timely adjustment of the control system. Furthermore, a shorter load 
+prediction interval can more accurately reflect the law of load variations, allowing for more efficient control strategies to be 
+formulated. Combined with practical application requirements, this study uses 15 min as the time interval ahead of the building 
+heating load prediction to explore the performance of the proposed models. 
+The major contributions of this study are highlighted as follows. First, wavelet coherence (WTC) is incorporated into correlation 
+analysis to determine the time-shifting effect of feature variables on heating load. Then the principal component analysis (PCA) 
+method is utilized to reduce feature variables dimension. Meanwhile, four heating load prediction models based on deep learning 
+methods, which include LSTM, Bi-LSRM, GRU and Bi-GRU, have been developed and revealed the advantage of bidirectional structure 
+in load prediction. Second, the prediction performance of the proposed model with different feature sets is compared, and the results 
+verify that the optimized feature set can improve the prediction accuracy. Third, it is demonstrated that the shorter-horizon load 
+prediction model can significantly enhance the accuracy of load prediction. 
+The remainder of this paper is structured as follows. Section 2 introduces the basic methodology of prediction problems, including 
+pre-processing of data, correlation analysis and data dimension reduction. Then four deep learning models that the research compared 
+are described. Section 3 illustrates the dataset acquisition and determines the feature variables. Section 4 discusses the performance 
+evaluation of different prediction models, feature sets and prediction horizons. Finally, the conclusions are drawn in Section 5. 
+2. Methodology 
+Fig. 1 highlights the flowchart of the proposed heating load prediction strategy. The heating load prediction model implementation 
+Fig. 1. Flowchart of the heating load prediction strategy.  
+R. Lv et al.                                                                                                                                                                                                              
+Journal of Building Engineering 61 (2022) 105316
+4
+process consists of six main steps, including data collection, data pre-processing, feature selection, data transformation, model 
+development and model evaluation. And the methodology implemented in the research is explicitly described as Section 2.1 to Section 
+2.3. 
+2.1. Pre-processing of data 
+2.1.1. Filling of missing data 
+The operation data of the system may be lost in some periods, due to equipment and sensor failures or unstable communication 
+signals. If incomplete and inaccurate data is used to train the model, it can seriously affect the correctness of the model. Therefore, the 
+missing data needs to be filled in by some method. For the absence of outdoor meteorological parameters, the linear interpolation 
+method as shown in Eq. (1) is often used to fill missing data because of small fluctuation of data in a short time. 
+yi = y0 + (xi −x0) y1 −y0
+x1 −x0
+(1)  
+Where yi represents the ith missing data; y0 and y1 respectively represent the corresponding data before and after the missing data; xi, x0 
+and x1 respectively represent the sampling time of ith missing data and the corresponding data. 
+For the absence of indoor parameters and equipment operating data, the KNN (k-nearest neighbor) algorithm is used for missing 
+data processing. The principle of KNN is to predict output values of given input values based on a set of input-output examples ((x1, y1), 
+… (xn, yn)). Then the features of missing data are compared with the corresponding features of the sample data, and the nearest known 
+data value is used as the filling of the missing data [25]. 
+2.1.2. Identification of outlier data 
+The existence of outlier data will have a significant impact on the accuracy of the prediction results, hence it is very important to 
+identify and deal with it. The K-means clustering analysis algorithm was applied to identify and clean outlier data in this paper. K- 
+means can divide the samples into different clusters based on data similarity. And normal data belongs to large or dense clusters, while 
+abnormal data belongs to small and sparse clusters or does not belong to any clusters. The abnormal data identified by the algorithm 
+can be directly deleted or replaced with the value of the cluster center to which the abnormal data belongs to ensure the validity of the 
+data [26]. 
+2.1.3. Data smoothing 
+Due to the existence of noise in the measuring instrument or the data transmission process, and the measurement process is not 
+stable and continuous, the data will show obvious jagged fluctuations in the image. The presence of noise can significantly reduce the 
+accuracy of the predictive model and must be eliminated. Therefore, one well-known smoothing algorithm called Rauch-Tung-Striebel 
+(RTS) Smoother is applied for smoothing data in this paper [27]. 
+2.2. Feature selection methods 
+2.2.1. Correlation analysis 
+Building heating load is related to indoor and outdoor parameters. Less parameter input will reduce the accuracy of model pre­
+diction, but redundant parameters would lead to model overfitting and reduce the calculation speed. Therefore, it is necessary to select 
+the appropriate number of input parameters through correlation analysis. In this paper, the Pearson correlation coefficient (PRCC), 
+wavelet coherence (WTC) and partial auto-correlation function (PACF) are employed to explore the influencing factors and their time- 
+delay effect that related to the building heating load. 
+PRCC rp is a well-known statistical measure to be often used to assess the strength of the association between two variables, which 
+can be expressed as Eq. (2). The correlation coefficient is in the range of [−1,1]. A positive value represents a positive correlation 
+between variables, whereas a negative value represents a negative correlation. And a larger absolute value of the correlation coeffi­
+cient means a stronger relationship, as shown in Fig. 2 [21]. 
+rp =
+n
+∑n
+i=1XiYi −
+∑n
+i=1Xi
+∑n
+i=1Yi
+̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+[
+n
+∑n
+i=1X2
+i −
+(∑n
+i=1Xi
+)2][
+n
+∑n
+i=1Y2
+i −
+(∑n
+i=1Yi
+)2]
+√
+√
+√
+√
+(2)  
+Where Xi and Yi represent the samples of variables and n is the total number of the samples. 
+The WTC is a robust non-parametric computational change detection method which can obtain the dependencies and demonstrate 
+Fig. 2. Measure of correlation.  
+R. Lv et al.                                                                                                                                                                                                              
+Journal of Building Engineering 61 (2022) 105316
+5
+the time point of high correlation and synchronizing between two time series [28]. Due to the thermal inertia and thermal storage of 
+the building envelope, there is time delay between the change of influencing factors and the change of heating load [19]. The WTC can 
+find regions in time-frequency space where the two time series co-vary and determine the phase difference. Therefore, the WTC is 
+adopted for further correlation analysis to determine the delay effect of variables in this paper. 
+Following Torrence and Compo [29], the cross-wavelet transform is defined as Eq. (3): 
+WXY
+n (s) = WX
+n (s)WY∗
+n (s)
+(3)  
+Where X and Y are given two time series;WX
+n (s) and WY
+n (s) are the time series wavelet transform; n is the time index and s is the 
+scale;WY∗
+n (s) is the complex conjugate of WY
+n (s). 
+The cross wavelet power is further defined as 
+⃒⃒WXY
+n (s)
+⃒⃒, which reveals areas with a high common power between the two time series. 
+Following Torrence and Webster [29], the wavelet coherence is defined as Eq. (4). It can be regarded as a localized correlation co­
+efficient in time-frequency space. 
+R2
+n(s) =
+⃒⃒S
+(
+s−1WXY
+n (s)
+)⃒⃒2
+S
+(
+s−1⃒⃒WX
+n (s)
+⃒⃒2)
+· S
+(
+s−1⃒⃒WY
+n (s)
+⃒⃒2)
+(4)  
+Where S is a smoothing operator and can be written as Eq. (5) [30]. 
+S(W) = Sscale(Stime(Wn(s)))
+(5)  
+Where Sscale and Stime represent smoothing along the wavelet scale axis and smoothing in time, respectively. 
+A reasonable smoothing operator for the Morlet wavelet is defined as Eqs. (6) and (7). 
+Stime(W)|s =
+(
+Wn(s) ∗c
+−t2
+2s2
+1
+)⃒⃒⃒⃒
+s
+(6)  
+Sscale(W)|n = (Wn(s) ∗c2Π(0.6s))|n
+(7)  
+Where c1 and c2 are normalization constants and Π is the rectangle function. 
+The Monte Carlo methods is used to estimate the statistical significance level of the wavelet coherence [29]. 
+The PACF is widely used in time series analysis to describe the range of the lag in an autoregressive model. Meanwhile, PACF is 
+utilized to discover the hysteresis of the variable itself, which is important in using historical data to predict future data. It yields a 
+partial correlation of a time series with its own lagged values while removing the interference of the other values [31]. For example, 
+the correlation of xt with xt−2 is interfered by xt−1, and the interference can be eliminated by PACF. 
+2.2.2. Data dimension reduction 
+To simplify the complexity of model and reduce training time, the influencing factors need to be reduced in dimension, and PCA is a 
+common method of data dimension reduction [19]. The main idea behind PCA is that by using linear transformation, the linear 
+correlation of the original variables can be extracted and multidimensional variables replaced with some new independent principal 
+components that are uncorrelated with one another. At last, the multi-collinearity of variables can be removed with little loss of in­
+formation. The steps of PCA are as follows: 
+Fig. 3. Architecture of a LSTM memory cell.  
+R. Lv et al.                                                                                                                                                                                                              
+Journal of Building Engineering 61 (2022) 105316
+6
+Firstly, solving the covariance matrix of normalized data X and obtaining the eigenvalues and eigenvectors of the covariance 
+matrix. Secondly, ranking the eigenvalues in descending order, and the first k values are selected as the principal element of the al­
+gorithm. Then the eigenvectors corresponding to the eigenvalues are formed into a matrix P. Lastly, Y = PX is the matrix after 
+dimension reduction to k. 
+It should be noted that the eigenvalue of principal component should be greater than 1, and the cumulative explained variance is at 
+least 85% [32]. 
+2.3. Model description 
+In order to solve the problem that the traditional neural network can’t deal with the current task depending on the past memory, the 
+recurrent neural network (RNN) based on memory model is proposed to remember the previous features and infer the following results 
+from the features. Due to the forgetting nature of memory, the RNN can solve the short-term dependencies problem well, but the 
+performance of solving the long-term dependencies problem is not satisfactory. Therefore LSTM, a special form of RNN, is designed for 
+handling this problem. 
+2.3.1. Long short-term memory (LSTM) 
+The internal architecture of a single localized LSTM cell is shown in Fig. 3. Three gates including input gate, forget gate, and output 
+gate are designed to control the execution of information flow. Forget gate determines which information that is not important from 
+the preceding time step to discard. The output of the forget gate ft can be expressed as Eq. (8). 
+ft = σ
+(
+Wf xt + Wfhht−1 + bf
+)
+(8)  
+Where Wf and Wfh are weight matrices; xt is the network input at this time step; ht−1 is the network output at the last time step; bf is bias 
+vectors; σ is the sigmoid activation function. 
+The input gate it conditionally decide which values to input to update the memory state and can be expressed as Eq. (9). 
+it = σ(Wixt + Wihht−1 + bi)
+(9) 
+The memory cell state Ct which can update cell state value selectively and pick which parts of the current cell state are output is 
+defined in Eqs. 10 and 11 [33]. 
+̃Ct = tanh(WCxt + WChht−1 + bC)
+(10)  
+Ct = ft ∗Ct−1 + it ∗̃Ct
+(11)  
+Where ̃Ct represents the moderated input features to the cell; tanh represents an activation function based on the hyperbolic tangent 
+which assigns weightage to the passed values to determine their level of importance. 
+The output gate Ot which can determine what to output based on the input and previous output is defined in Eq. (12) and the values 
+to output unit or next layer ht is defined in Eq. (13). 
+Ot = σ(Woxt + Wohht−1 + bo)
+(12)  
+ht = Ot ∗tanh(Ct)
+(13)  
+2.3.2. Bidirectional long short-term memory (Bi-LSTM) 
+Bi-LSTM is an expansion of the standard LSTM [34]. It is used to accomplish feature-learning by taking into account data de­
+pendencies from both forward and backward directions. As shown in Fig. 4, the Bi-LSTM can be interpreted as having two hidden 
+layers, one working ahead and the other working backward. The outputs in both directions are combined into the outputs of the 
+Bi-LSTM model, which can be given by Eqs. 14–16. 
+Fig. 4. Architecture of Bi-LSTM.  
+R. Lv et al.                                                                                                                                                                                                              
+Journal of Building Engineering 61 (2022) 105316
+7
+ht
+→= LSTM
+̅̅̅→(ht−1, xt, ct−1), t ∈[1, T]
+(14)  
+←ht = L
+←
+STM(ht+1, xt, ct+1), t ∈[T, 1]
+(15)  
+ht =
+[
+ht
+→, ←ht
+]
+(16)  
+Where ht
+→, ht
+← 
+and ht denote the output of forward direction, backward direction and output layer, respectively [35]. 
+The distinction between the LSTM and the Bi-LSTM is that the former only retains information from the past, but the Bi-LSTM can 
+retain both past and future information at any time step by combining the two hidden states [36]. 
+2.3.3. Gated recurrent unit (GRU) and bidirectional gated recurrent unit (Bi-GRU) 
+GRU is a simplified form of LSTM that consists of a reset gate and an update gate, as shown in Fig. 5. It outperforms LSTM because of 
+its simpler structure and less computationally demanding [37]. The update gate which is analogous to the forget and input gates of 
+LSTM controls how much of the previous memory state is erased and how much new information is allowed to flow into the future. The 
+reset gate determines how much of the past information to forget. The update gate zt and the reset gate rt can be defined as given in Eqs. 
+17 and 18. 
+zt = σ(Wzxt + Wzhht−1 + bz)
+(17)  
+rt = σ(Wrxt + Wrhht−1 + br)
+(18) 
+GRU has no extra memory cell to store information, therefore, both the memory state at time step t+1 and output at time step t are 
+ht, which is formulated as Eqs. 19 and 20. 
+̃ht = tanh(Whxt + Whh(rt ∗ht−1) + bh)
+(19)  
+ht = (1 −zt) ∗ht−1 + zt ∗̃ht
+(20)  
+Where ̃ht represents the candidate hidden state. 
+2.3.4. Hyperparameters optimization 
+Excellent hyperparameter settings can greatly improve the accuracy of the model for machine learning algorithms. Some strategies, 
+such as the Bayesian method [38] and random search [39], have been developed to make the hyperparameter selection process more 
+efficient. In this study, a hyperparameter optimization software called Optuna was deployed to optimize hyperparameters including 
+learning rate, weight decay, momentum, and the number of hidden layers. Optuna is designed based on the define-by-run principle and 
+is efficient at both searching and pruning strategies. Furthermore, it is easy to set up and has a versatile architecture [40]. 
+2.3.5. Evaluation indexes of model performances 
+Four evaluation indexes, mean absolute error (MAE), mean absolute percentage error (MAPE), absolute percentage error (APE), 
+and root mean square error (RMSE), are applied to evaluate the performance of the models. Among them, MAPE measures the pre­
+diction deviation in terms of percentage that can be interpreted clearly. However, MAE and MAPE are less sensitive to large deviations 
+in data. Thus, they are not susceptible to extreme values. Whereas RMSE can magnify the prediction error, which is more sensitive to 
+Fig. 5. Architecture of a GRU unit. 
+Bi-GRU is an expansion of the standard GRU. The relationship between Bi-GRU and GRU is similar to that between Bi-LSTM and LSTM. 
+R. Lv et al.                                                                                                                                                                                                              
+Journal of Building Engineering 61 (2022) 105316
+8
+outlier data and can highlight the error value with greater impact [41]. The lower value of them indicates the better performance of the 
+model. MAE, MAPE, APE and RMSE are expressed as Eqs. 21–24, respectively: 
+MAE = 1
+N
+∑
+N
+i=1
+⃒⃒⃒yi
+obs −yi
+pre
+⃒⃒⃒
+(21)  
+MAPE = 1
+N
+∑
+N
+i=1
+⃒⃒⃒yi
+obs −yi
+pre
+⃒⃒⃒
+yi
+obs
+(22)  
+APE =
+⃒⃒⃒yi
+obs −yi
+pre
+⃒⃒⃒
+yi
+obs
+(23)  
+RMSE =
+̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+1
+N
+∑
+N
+i=1
+(
+yi
+obs −yi
+pre
+)2
+√
+√
+√
+√
+(24)  
+Where N is the number of data values in time series; yobs is the observed value and ypre is the predicted value by the model. 
+3. Case study 
+3.1. Description of dataset 
+In this paper, an ultra-short-term heating load prediction for a high-speed rail station in Tibet is taken as a case study to test the 
+validity of the proposed method. The two-story station, with a total area of 14,970 m2, is heated by a hybrid air conditioning system 
+(radiant floor heating and all-air system). The building is located in a plateau temperate monsoon climate, with a low annual average 
+temperature of 8.8 ◦C. The daily fluctuation range of air temperature is large, while the annual fluctuation range is small. The solar 
+radiation in this area is relatively large, and the sunshine time is long, with an annual sunshine time of 2924 h. The relative humidity of 
+the air is low, with an annual average relative humidity of 43%. The annual average wind speed is 2.9 m/s. 
+By monitoring the water supply temperature, return temperature and mass flow rate, the heating load can be calculated. Ten 
+temperature and humidity sensors are placed at different locations to monitor temperature and humidity indoors. Additionally, a small 
+meteorological station is constructed to collect outdoor environmental parameter data, including temperature, relative humidity, solar 
+radiation intensity, illumination intensity, wind speed and direction. The station control room has a central control platform, which 
+can monitor each parameter in real-time and export historical data recorded every minute. 
+The data used in this study were acquired every minute from October 24, 2021 to January 30, 2022. In order to eliminate data 
+fluctuation and match the time interval of load prediction, the average value of all parameters was taken every 15 min as a data sample, 
+and 9502 samples of each parameter were applied for prediction. The 60% of the data in the dataset was used to train the model, 20% 
+of the data was used to test the model, and the remaining 20% of the data was used to validate the model. 
+3.2. Feature variable selection 
+The heating load of a building is affected by both external and internal factors. The external factors include outdoor dry-bulb 
+Fig. 6. Results of correlation analysis between heating load and different factors.  
+R. Lv et al.                                                                                                                                                                                                              
+Journal of Building Engineering 61 (2022) 105316
+9
+temperature, relative humidity, the speed and direction of wind, global horizontal solar radiation and illumination intensity, while 
+internal factors include occupancy and the power of lighting and equipment. 
+The following in this section is the approach for selecting feature variables: Firstly, PRCC is used to select influence factors pre­
+liminarily. Then, WTC is employed to study the impact of time delay between variables. Finally, PACF is adopted to analyze the 
+relevance of heating load prediction with its past data [21]. 
+3.2.1. Selection of influencing factors using PRCC 
+The power of lighting and equipment, as it is almost constant and difficult to measure, is often excluded from the consideration of 
+heating load influence factors. Selecting outdoor dry-bulb temperature (To), relative humidity (Ho), the speed (Ws) and direction (Wd) 
+of wind, global horizontal solar radiation (Sr), and occupancy (Op) as initial influencing factors, and the results of Pearson correlation 
+coefficient rp for each factor are shown in Fig. 6. The normal distribution characteristics of all data have been verified by Jarque-Bera 
+test. The results show that the heating load has a high correlation with To and Ho, while a low correlation with Ws, Wd, Sr and Op. 
+Among them, To is negatively correlated with heating load with a rp of −0.9917, and Ho is positively correlated with heating load with a 
+rp of 0.9877. The little influence of Ws and Wd on the heating load is due to the better interior airtightness, which leads to low indoor 
+infiltration wind and limited influence range. The main window material of the building is coated thermal reflective glass, oriented to 
+the southwest, and the shading coefficient is 0.32. Since the target building has external shading facilities and the shading coefficient of 
+windows is small, the Sr also have less influence on the heating load. The station is in the early stage of operation, and the occupancy is 
+relatively low with the peak occupancy being just 0.04 person per square meter. In addition, the time characteristic of the occupancy is 
+significant, so the impact on the heating load is likewise fairly little. As a result, Ws, Wd, Sr and Op are ruled out, keeping To and Ho as 
+influencing factors for the next analysis. 
+3.2.2. Identification of time delay effects of influencing factors using WTC 
+Fig. 7 and Fig. 8 depict the cross-wavelet spectrum of the daily heating load with outdoor temperature and relative humidity, 
+respectively. The x-axis represents the time instant, while the y-axis represents the scale in period. The value corresponding to each 
+color is shown by the right-side color bar, and the greater the value, the stronger the correlation between the two signals. It should be 
+emphasized that threshold the phase display only shows areas where the coherence exceeds 0.9. 
+Generally speaking, in the cross-wavelet spectrum, the direction of the arrow represents the relationship between the two time 
+series. The angles formed by the arrows with the x-axis represent the phase angles. Fig. 9 depicts the relationship between the se­
+quences represented by arrows pointing to different quadrants [42]. When the arrow points to the first quadrant, it means that the two 
+sequences are positively correlated, and the latter sequence is ahead of the former one. When the arrow points to the second quadrant, 
+it means that the two sequences are negatively correlated, and the latter sequence lags behind the former one. When the arrow points 
+to the third quadrant, it means that the two sequences are negatively correlated, and the latter sequence is ahead of the former one. 
+When the arrow points to the fourth quadrant, it means that the two sequences are positively correlated, and the latter sequence lags 
+behind the former one. Arrows pointing to the right indicate the two variables are “in-phase” (i.e., phase difference is zero), whereas 
+arrows pointing to the left indicate the two variables are “anti-phase” (i.e., phase difference is 180◦). And the size of the phase angle 
+reflects the lead or lag time between sequences. The ‘U’ shaped white-colored line is defined as the “cone of influence” (COI), where the 
+wavelet power induced by an edge discontinuity has decreased to e−2 of the value at the edge, and Monte Carlo methods are used to 
+calculate the statistical significance level of wavelet coherence [30]. 
+As is shown in Fig. 7, almost significant areas show an anti-phase relationship between outdoor temperature and heating load in 
+180–1000 min. Within 95% confidence level red noise test and COI, the mean phase angle is 178◦± 2◦. 178◦indicates that the 
+variation of the heating load is about 90–500 min behind of outdoor temperature, and ±2◦means the circular standard deviation. 
+Therefore the heating load is highly correlated with the outdoor temperature over the past 90–500 min. Fig. 8 shows that the sig­
+nificant period between the relative humidity and heating load is in 380–1000 min, and the mean phase is −10◦± 2◦. That indicates 
+the variation of the heating load lags the relative humidity by 10–30 min. Therefore, the heating load is highly correlated with the 
+Fig. 7. Cross-wavelet spectrum of heating load with outdoor temperature.  
+R. Lv et al.                                                                                                                                                                                                              
+Journal of Building Engineering 61 (2022) 105316
+10
+relative humidity over the past 10–30 min. The historical temperature over the past 90–500 min is divided into 28 variables, and the 
+time characteristic of variables is n*15 min. The value range of n is 6–33, and the variables are denoted as t1, t2 … t28. The relative 
+humidity of the past 10–30 min is divided into two variables, and the time characteristic of the variables is also n*15 min. The value 
+range of n is 1–2, and the variables are denoted as h1 and h2. 
+Fig. 8. Cross-wavelet spectrum of heating load with outdoor relative humidity.  
+Fig. 9. Phase-difference matrix.  
+Fig. 10. PACF of heating load.  
+R. Lv et al.                                                                                                                                                                                                              
+Journal of Building Engineering 61 (2022) 105316
+11
+3.2.3. Determination of auto-correlation of heating load using PACF 
+This paper employed PACF to test the correlation between historical heating load and the predicted heating load. Fig. 4 illustrates 
+the results of PACF for the heating load. The significance level is set to 5% and the maximum time lag is selected as 24 h. The significant 
+correlation threshold is represented by the red dashed lines in the figure, and the PACF values that exceed this threshold indicate a 
+significant correlation. As Fig. 10 shows, the last heating load is the most significant with the current. Although individual PACF values 
+behind it are also significant, they are random and can be negligible. As a result, the heating load 15 min before the forecast time ago is 
+selected as the influencing factor and denoted as L1. 
+3.2.4. Selection of model input variables 
+Since there are too many variables related to outdoor temperature, multi-collinearity may exist in them. Table 1 shows the results of 
+the principal components of different dimensions obtained from the outdoor temperature-dependent variables processed by PCA. As 
+listed in Table 1, the cumulative variance proportions of the first two principal components can reach 95.58%. Therefore, two principal 
+components are selected as the input variables related to the outdoor temperature, which contain the majority of the original infor­
+mation, and are denoted as T1 and T2. The outdoor relative humidity does not fluctuate dramatically in a short time, so the average of 
+h1 and h2 can be chosen as the input, and denoted as H1. In a summary, T1, T2, H1 and L1 are the inputs of the prediction model which 
+represent variables related to outdoor temperature, relative humidity and load respectively. 
+4. Results and discussion 
+4.1. Performance of different prediction models 
+Table 2 summarizes the performance results on the training set, test set, and validation set for three metrics from four different 
+prediction models for the 15-min ahead load predictions. As can be seen from Table 2, Bi-GRU exhibits optimal performance in three 
+data set, the evaluation criteria of MAE, MAPE, and RMSE in validation set corresponded to 1.198, 0.002 and 2.999, respectively, 
+followed by Bi-LSTM. And the performance metrics of LSTM and GRU in three data set are relatively large. Even though methods to 
+avoid overfitting are adopted, the errors on the test and validation sets of LSTM and GRU still increase when trying to reduce the error 
+on the training set. It is apparent that the Bi-LSTM and Bi-GRU have a performance edge over the LSTM and GRU, which reflects that 
+the accuracy of load forecasting can be greatly improved by taking advantage of the relationship between previous and future loads. 
+In order to display the prediction performance of different algorithms more clearly and visually, the predicted and actual heating 
+load profiles for four deep learning algorithms for one day in the validation set are presented in Figss. 11–14. It is obvious that Bi-GRU 
+has the best performance, with all prediction relative errors being less than 1%. Bi-LSTM performs second only to Bi-GRU, although it 
+has poor prediction accuracy under low load conditions from 13 h to 19 h, with a maximum error of 11%. The prediction performance 
+of GRU is slightly better than that of LSTM, and their maximum errors all appear around 12 h–13 h and 18 h–19 h, with errors of more 
+than 19%. The main reason may be that there is a large mutation in the load, the two algorithms are not sensitive to the mutation, and 
+the reference load is small, resulting in a large error. Additionally, Figs. 11 and 12 show that there is a significant lag in the predictions 
+of LSTM and GRU. This demonstrates that the one-way structural characteristics cannot capture the trend of load variations in time, 
+leading to a delay in prediction. The above results indicate that Bi-GRU has great advantages in the performance of load prediction. 
+4.2. Performance of different feature sets 
+To verify that the feature set selected in this paper is concise and effective, seven feature sets containing different input variables are 
+compared using the Bi-GRU algorithm as Table 3. The output variables of different feature sets are all heating load. Feature set 0 (F0) is 
+the original feature set containing outdoor temperature processed by PCA, relative humidity and historical load. Feature set 1 (F1), 
+feature set 2 (F2) and feature set 3 (F3) only contain outdoor temperature processed by PCA, relative humidity and historical load, 
+respectively; Feature set 4 (F4), feature set 5 (F5) and feature set 6 (F6) contain temperature and humidity, temperature and historical 
+load, and humidity and historical load, respectively. Table 4 lists the performance of different feature sets in training, testing and 
+validation sets. The prediction performance of the original feature set (i.e., F0) is the best of all feature sets. Furthermore, the results of 
+F3, F5 and F6 are much better than that of F1, F2 and F4, which means the prediction performance of feature sets containing historical 
+load is much better than that without historical load. This indicates that it is difficult to achieve satisfactory accuracy of load prediction 
+only depending on outdoor temperature and relative humidity. According to the results, a suitable feature selection approach can 
+significantly improve the performance of heating load prediction models. The reason why the historical load has such a great influence 
+on the prediction accuracy of the prediction model is that the prediction of the ultra-short-term load is carried out in this paper, and the 
+range of load variation is limited due to the short prediction period. If long-term loads are predicted, the impact of historical loads may 
+be reduced. 
+Table 1 
+The eigenvalues and the variance proportions of partial principal components.  
+Principal Components 
+1 
+2 
+3 
+4 
+5 
+6 
+Eigenvalue 
+424.86 
+131.78 
+15.91 
+4.11 
+1.58 
+0.87 
+Variance Proportions (%) 
+72.95 
+22.63 
+2.73 
+0.71 
+0.27 
+0.15  
+R. Lv et al.                                                                                                                                                                                                              
+Journal of Building Engineering 61 (2022) 105316
+12
+4.3. Performance of different prediction horizon 
+The data collection interval and the control interval of the control system are frequently varied for different buildings. These factors 
+will determine the length of load prediction horizon. To evaluate the effect of the length of prediction horizon on prediction per­
+formance, the Bi-GRU models were developed to predict building heating load under 15-min, 30-min and 60-min time intervals. 
+The model performance results for 15-min time intervals have been analyzed in Section 4.1. The same method of feature selection 
+was applied to data sets at 30-min and 60-min time intervals, and the performance comparison is presented below. 
+Fig. 15 shows the statistical results of different time intervals’ prediction errors in the validation set. A boxplot depicts the dis­
+tribution of APEs for each time interval prediction, followed by the calculated MAPEs. As can be seen from Fig. 15, the MAPEs for 15- 
+min, 30-min and 60-min time intervals are 0.15%, 0.17% and 0.26%, respectively, indicating relatively high accuracy of prediction. 
+Table 2 
+Prediction performance evaluation using different prediction models.   
+Training 
+Testing 
+Validation 
+MAE 
+MAPE 
+RMSE 
+MAE 
+MAPE 
+RMSE 
+MAE 
+MAPE 
+RMSE 
+LSTM 
+4.200 
+0.058 
+8.796 
+8.514 
+0.087 
+22.563 
+8.919 
+0.086 
+23.445 
+GRU 
+4.575 
+0.048 
+9.802 
+6.101 
+0.074 
+20.965 
+6.018 
+0.064 
+18.255 
+Bi-LSTM 
+0.788 
+0.006 
+1.212 
+2.386 
+0.023 
+6.527 
+3.366 
+0.032 
+8.900 
+Bi-GRU 
+0.760 
+0.005 
+1.204 
+1.291 
+0.002 
+3.027 
+1.198 
+0.002 
+2.999  
+Fig. 11. Prediction results of heating load using LSTM model.  
+Fig. 12. Prediction results of heating load using GRU model.  
+R. Lv et al.                                                                                                                                                                                                              
+Journal of Building Engineering 61 (2022) 105316
+13
+With the increase of time interval, the distribution range of APEs gradually expands, and the MAPEs gradually increase. Furthermore, 
+the number of values with significant errors increases as well. And the maximum APEs for 15-min, 30-min and 60-min time intervals 
+are 1.39%, 2.29% and 2.99%, respectively. Fig. 16 shows the MAEs and RMSEs of the training and validation sets at different time 
+intervals. It can be seen that three prediction models all perform well on the training set, with MAEs less than 1 and RMSEs less than 
+1.5. However, the MAEs and RMSEs of validation set significantly increase as the time interval increases. Among them, the MAE and 
+RMSE of 60-min time interval exceed 2 and 4, respectively. The above results indicate that the growth of the prediction horizon will 
+reduce the prediction performance and cause large errors. Since the sampling interval of original data is 1 min and the total amount of 
+Fig. 13. Prediction results of heating load using Bi-LSTM model.  
+Fig. 14. Prediction results of heating load using Bi-GRU model.  
+Table 3 
+Seven feature sets containing different input variables.   
+Input variables 
+Outdoor temperature processed by PCA 
+Relative humidity 
+Historical load 
+F0 
+✓ 
+✓ 
+✓ 
+F1 
+✓ 
+×
+×
+F2 
+×
+✓ 
+×
+F3 
+×
+×
+✓ 
+F4 
+✓ 
+✓ 
+×
+F5 
+✓ 
+×
+✓ 
+F6 
+×
+✓ 
+✓  
+R. Lv et al.                                                                                                                                                                                                              
+Journal of Building Engineering 61 (2022) 105316
+14
+data is constant, the amount of data utilized to construct the model will decrease significantly as the time interval increases. From the 
+results, the decrease in accuracy of the 60-min prediction model could be attributed to a reduction in training data. In addition, 
+increasing the prediction interval increases the load variation of adjacent intervals while making the fluctuation law of outdoor 
+temperature and humidity more difficult to identify, all of which would lead to a decrease in prediction accuracy. 
+5. Conclusions 
+This study has developed ultra-short-term heating load prediction models using four deep learning methods, including the LSTM, 
+Table 4 
+Prediction performance evaluation using different feature sets.   
+Training 
+Testing 
+Validation 
+MAE 
+MAPE 
+RMSE 
+MAE 
+MAPE 
+RMSE 
+MAE 
+MAPE 
+RMSE 
+F0 
+0.760 
+0.005 
+1.204 
+1.291 
+0.002 
+3.027 
+1.198 
+0.002 
+2.999 
+F1 
+2.672 
+0.017 
+3.814 
+36.997 
+0.055 
+45.670 
+23.415 
+0.034 
+32.352 
+F2 
+3.620 
+0.028 
+5.042 
+43.095 
+0.074 
+53.238 
+35.588 
+0.080 
+46.659 
+F3 
+2.136 
+0.024 
+3.802 
+3.431 
+0.004 
+8.099 
+2.825 
+0.004 
+7.902 
+F4 
+2.693 
+0.019 
+3.795 
+29.064 
+0.041 
+41.287 
+29.748 
+0.043 
+42.097 
+F5 
+2.264 
+0.026 
+3.801 
+3.210 
+0.004 
+7.098 
+3.017 
+0.004 
+7.135 
+F6 
+1.868 
+0.017 
+2.256 
+2.328 
+0.003 
+4.836 
+2.252 
+0.003 
+4.892  
+Fig. 15. Prediction performance of different time intervals.  
+Fig. 16. MAPEs and RMSEs of the training and validation sets at different time intervals.  
+R. Lv et al.                                                                                                                                                                                                              
+Journal of Building Engineering 61 (2022) 105316
+15
+Bi-LSTM, GRU, and Bi-GRU. The prediction accuracy of the proposed models is explored for a high-speed railway station in terms of the 
+MAE, APE, MAPE, and RMSE. Correlation analysis and data dimension reduction methods, namely PRCC, WTC, PCAF and PCA, are 
+applied to optimize the feature sets. Based on the proposed model, we further investigate the importance of feature selection and the 
+effect of prediction horizon. The main conclusions of this study are as follows.  
+(1) The outdoor air temperature, relative humidity and historical load were determined as feature variables, and their time domain 
+impacts on building load were explored through time-shifting correlation analysis. Since the time dependency of adjacent loads 
+is significant in ultra-short-term load prediction, the historical load as a feature variable plays important role in the prediction 
+model. Compared with results in different feature sets, the proposed feature selection methods were verified to have good 
+prediction performance.  
+(2) There was an apparent hysteresis in the prediction results of LSTM and GRU, whereas the results of Bi-LSTM and Bi-GRU did not. 
+In addition, the prediction performance of Bi-GRU model was the best in all aspects, achieving a MAPE of 0.2%, compared to 
+3.2% of the Bi-LSTM model, 6.4% of the GRU model and 8.6% of the LSTM model. The good performance of the bi-directional 
+model indicates that the bi-directional structure utilizing past and future information can significantly improve the accuracy of 
+load forecasting.  
+(3) This study explored the impact of prediction horizon on prediction accuracy. The results demonstrated that the prediction 
+accuracy decreased with the increase in prediction time interval. And the 15-min forecast interval is more suitable for ultra- 
+short-term building load prediction. 
+From the practical application perspective, the proposed load prediction framework can be integrated with fault detection and 
+diagnosis methods, as well as advanced control strategies, to facilitate intelligent building operations. Future studies could obtain more 
+data to further investigate the performance of the deep learning algorithm and the cooling load prediction will be focused on. 
+Author statement 
+Lv Ruixin: Conceptualization, Methodology, Software, Writing-Original Draft; Yuan Zhongyuan: Resources, Supervision, Writing- 
+Review & Editing; Lei bo: Conceptualization, Funding acquisition, Writing-Review & Editing; Zheng Jiacheng: Validation, Formal 
+analysis, Data Curation; Luo Xiujing: Software, Investigation. 
+Declaration of competing interest 
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to 
+influence the work reported in this paper. 
+Data availability 
+Data will be made available on request. 
+Acknowledgements 
+This research work was financially supported by the “National Key R&D Program of China” (No. 2018YFC0705000). 
+References 
+[1] China Building Energy Consumption and Carbon Emission Research Report, Energy Consumption Statistics Special Committee of China Building Energy 
+Conservation Association, Beijing, 2021, 2021. 
+[2] C. Fan, Y. Ding, Cooling load prediction and optimal operation of HVAC systems using a multiple nonlinear regression model, Energy Build. 197 (2019) 7–17. 
+[3] D.A. Coley, The building performance gap: are modellers literate?’ - response of the author, Build. Serv. Eng. Technol. 38 (6) (2017) 760–761. 
+[4] Z. Wang, T. Hong, M.A. Piette, Building thermal load prediction through shallow machine learning and deep learning, Appl. Energy (2020) 263. 
+[5] L. Zhang, J. Wen, Y. Li, J. Chen, Y. Ye, Y. Fu, et al., A review of machine learning in building load prediction, Appl. Energy 285 (2021), 116452. 
+[6] K. Muralitharan, R. Sakthivel, R. Vishnuvarthan, Neural network based optimization approach for energy demand prediction in smart grid, Neurocomputing 273 
+(2018) 199–208. 
+[7] Y. Wei, L. Xia, S. Pan, J. Wu, X. Zhang, M. Han, et al., Prediction of occupancy level and energy consumption in office building using blind system identification 
+and neural networks, Appl. Energy 240 (2019) 276–294. 
+[8] K. Yun, R. Luck, P.J. Mago, H. Cho, Building hourly thermal load prediction using an indexed ARX model, Energy Build. 54 (2012) 225–233. 
+[9] R.K. Jain, K.M. Smith, P.J. Culligan, J.E. Taylor, Forecasting energy consumption of multi-family residential buildings using support vector regression: 
+investigating the impact of temporal and spatial monitoring granularity on performance accuracy, Appl. Energy 123 (2014) 168–178. 
+[10] T. Ahmad, H. Chen, Short and medium-term forecasting of cooling and heating load demand in building environment with data-mining based approaches, 
+Energy Build. 166 (2018) 460–476. 
+[11] J. Chou, D. Bui, Modeling heating and cooling loads by artificial intelligence for energy-efficient building design, Energy Build. 82 (2014) 437–446. 
+[12] S. Kumar, S.K. Pal, R.P. Singh, A novel method based on extreme learning machine to predict heating and cooling load through design and structural attributes, 
+Energy Build. 176 (2018) 275–286. 
+[13] C. Fan, F. Xiao, Y. Zhao, A short-term building cooling load prediction method using deep learning algorithms, Appl. Energy 195 (2017) 222–233. 
+[14] A. Rahman, V. Srikumar, A.D. Smith, Predicting electricity consumption for commercial and residential buildings using deep recurrent neural networks, Appl. 
+Energy 212 (2018) 372–385. 
+[15] J. Song, L. Zhang, G. Xue, Y. Ma, S. Gao, Q. Jiang, Predicting hourly heating load in a district heating system based on a hybrid CNN-LSTM model, Energy Build. 
+243 (2021), 110998. 
+[16] M. Han, R. May, X. Zhang, X. Wang, S. Pan, Y. Da, et al., A novel reinforcement learning method for improving occupant comfort via window opening and 
+closing, Sustain. Cities Soc. 61 (2020), 102247. 
+R. Lv et al.                                                                                                                                                                                                              
+Journal of Building Engineering 61 (2022) 105316
+16
+[17] E. Mocanu, P.H. Nguyen, W.L. Kling, M. Gibescu, Unsupervised energy prediction in a Smart Grid context using reinforcement cross-building transfer learning, 
+Energy Build. 116 (2016) 646–655. 
+[18] D.L. Marino, K. Amarasinghe, M. Manic, Building Energy Load Forecasting Using Deep Neural Networks, 2016. 
+[19] Y. Ding, Q. Zhang, T. Yuan, K. Yang, Model input selection for building heating load prediction: a case study for an office building in Tianjin, Energy Build. 159 
+(2018) 254–270. 
+[20] J. Ling, N. Dai, J. Xing, H. Tong, An improved input variable selection method of the data-driven model for building heating load prediction, J. Build. Eng. 44 
+(2021), 103255. 
+[21] Y. Guo, J. Wang, H. Chen, G. Li, J. Liu, C. Xu, et al., Machine learning-based thermal response time ahead energy demand prediction for building heating 
+systems, Appl. Energy 221 (2018) 16–27. 
+[22] L. Zhang, J. Wen, Y. Li, J. Chen, Y. Ye, Y. Fu, et al., A review of machine learning in building load prediction, Appl. Energy 285 (2021), 116452. 
+[23] Y. Ding, Q. Zhang, T. Yuan, Research on short-term and ultra-short-term cooling load prediction models for office buildings, Energy Build. 154 (2017) 254–267. 
+[24] M. Killian, M. Kozek, Ten questions concerning model predictive control for energy efficient buildings, Build. Environ. 105 (2016) 403–412. 
+[25] O. Kramer, Dimensionality Reduction by Unsupervised K-Nearest Neighbor Regression, 2011. 
+[26] G. Gan, K.P. Ng, k -means clustering with outlier removal, Pattern Recogn. Lett. 90 (APR.15) (2017) 8–14. 
+[27] D. Simon, Y.S. Shmaliy, Unified forms for Kalman and finite impulse response filtering and smoothing, Automatica 49 (6) (2013) 1892–1899. 
+[28] A. Seifi, M. Ehteram, F. Nayebloei, F. Soroush, B. Gharabaghi, A. Torabi Haghighi, GLUE uncertainty analysis of hybrid models for predicting hourly soil 
+temperature and application wavelet coherence analysis for correlation with meteorological variables, Soft Comput. 25 (16) (2021) 10723–10748. 
+[29] C. Torrence, P.J. Webster, Interdecadal changes in the ENSO–monsoon system, J. Clim. 12 (8) (1999) 2679–2690. 
+[30] A. Grinsted, J.C. Moore, S. Jevrejeva, Application of the cross wavelet transform and wavelet coherence to geophysical time series, Nonlinear Process Geophys. 
+11 (5/6) (2004) 561–566. 
+[31] X. Zhang, C. Zhang, Z. Wei, Carbon price forecasting based on multi-resolution singular value decomposition and extreme learning machine optimized by the 
+moth–flame optimization algorithm considering energy and economic factors, Energies 12 (22) (2019) 4283. 
+[32] L. Li, J. Zhao, C. Wang, C. Yan, Comprehensive evaluation of robotic global performance based on modified principal component analysis, Int. J. Adv. Rob. Syst. 
+17 (4) (2020), 255791304. 
+[33] A. Das, M.K. Annaqeeb, E. Azar, V. Novakovic, M.B. Kjærgaard, Occupant-centric miscellaneous electric loads prediction in buildings using state-of-the-art deep 
+learning methods, Appl. Energy 269 (2020), 115135. 
+[34] A. Graves, J. Schmidhuber, Framewise phoneme classification with bidirectional LSTM and other neural network architectures, Neural Network. 18 (5–6) 
+(2005) 602–610. 
+[35] S. Wang, X. Wang, S. Wang, D. Wang, Bi-directional long short-term memory method based on attention mechanism and rolling update for short-term load 
+forecasting, Int J Elec Power 109 (2019) 470–479. 
+[36] S. Shen, P.G. Atangana Njock, A. Zhou, H. Lyu, Dynamic prediction of jet grouted column diameter in soft soil using Bi-LSTM deep learning, Acta Geotech 16 (1) 
+(2020) 303–315. 
+[37] Z. Che, S. Purushotham, K. Cho, D. Sontag, Y. Liu, Recurrent neural networks for multivariate time series with missing values, Sci. Rep. 8 (1) (2018) 6085. 
+[38] J. Snoek, H. Larochelle, R.P. Adams, Practical Bayesian Optimization of Machine Learning Algorithms, 2012. 
+[39] J. Bergstra, Y. Bengio, Random search for hyper-parameter optimization, J. Mach. Learn. Res. 13 (1) (2012) 281–305. 
+[40] T. Akiba, S. Sano, T. Yanase, T. Ohta, M. Koyama, Optuna, A Next-Generation Hyperparameter Optimization Framework, 2019. 
+[41] D. Seo, C. Koo, T. Hong, A Lagrangian finite element model for estimating the heating and cooling demand of a residential building with a different envelope 
+design, Appl. Energy 142 (2015) 66–79. 
+[42] G.D. Sharma, A.K. Tiwari, M. Jain, A. Yadav, B. Erkut, Unconditional and conditional analysis between covid-19 cases, temperature, exchange rate and stock 
+markets using wavelet coherence and wavelet partial coherence approaches, Heliyon 7 (2) (2021), e6181. 
+R. Lv et al.                                                                                                                                                                                                              

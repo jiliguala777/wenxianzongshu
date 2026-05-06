@@ -1,0 +1,72 @@
+=== 你的所有分组 ===
+- 关键技术 (ID: IHHTXSGZ)
+- 文献综述 (ID: XEX35A2R)
+- 确定度 (ID: B9KXHQTV)
+- CNAS (ID: 9XZR5RBK)
+- 课题 (ID: 97PBDFSU)
+- PCMJ (ID: 2CHIK2GQ)
+- 建研院 (ID: 4MDMIEEM)
+
+=== 找到目标分组！ID: XEX35A2R ===
+--- 该分组下的文献 ---
+
+1. [journalArticle] Seasonal heating performance prediction of air-to-water heat pumps based on short-term dynamic monitoring - Sun (12/2)
+   摘要摘录: Air-to-water heat pumps (AWHPs) utilize renewable energy and have found worldwide applications, with the seasonal coefﬁcient of performance (SCOP) as a key index. Considering reliability and costs, short-term dynamic monitoring combined with regression analysis and extrapolation is used for predicti...
+
+2. [attachment] PDF -  ()
+   摘要摘录: 无摘要
+
+3. [attachment] Full Text PDF -  ()
+   摘要摘录: 无摘要
+
+4. [journalArticle] Research on building energy consumption prediction algorithm based on customized deep learning model - Liang (2025)
+   摘要摘录: Forecasting energy usage in buildings is essential for implementing energy saving measures. Precisely forecasting building energy use is difficult due to uncertainty and noise disruption.To achieve enhanced accuracy in predicting energy use in buildings, a deep learning approach is proposed. This pa...
+
+5. [attachment] Intelligent deep learning techniques for energy consumption forecasting in smart buildings: a review | Artificial Intelligence Review | Springer Nature Link -  ()
+   摘要摘录: 无摘要
+
+6. [journalArticle] Intelligent deep learning techniques for energy consumption forecasting in smart buildings: a review - Mathumitha (2024)
+   摘要摘录: Abstract
+            Urbanization increases electricity demand due to population growth and economic activity. To meet consumer’s demands at all times, it is necessary to predict the future building energy consumption. Power Engineers could exploit the enormous amount of energy-related data from sma...
+
+7. [attachment] PDF -  ()
+   摘要摘录: 无摘要
+
+8. [journalArticle] A short-term building cooling load prediction method using deep learning algorithms - Fan (06/2)
+   摘要摘录: Short-term building cooling load prediction is the essential foundation for many building energy management tasks, such as fault detection and diagnosis, demand-side management and control optimization. Conventional methods, which heavily rely on physical principles, have limited power in practice a...
+
+9. [attachment] PDF -  ()
+   摘要摘录: 无摘要
+
+10. [journalArticle] Multi-step-ahead prediction of thermal load in regional energy system using deep learning method - Lu (02/2)
+   摘要摘录: Accurate and reliable multi-step-ahead thermal load prediction is generally considered as the basis of model predictive control and multi-energy dispatch of building energy systems. Conventional approaches to future load time series prediction rely either on iterative one-step-ahead predictors or di...
+
+11. [attachment] PDF -  ()
+   摘要摘录: 无摘要
+
+12. [journalArticle] Building thermal load prediction using deep learning method considering time-shifting correlation in feature variables - Lv (12/2)
+   摘要摘录: Building thermal load prediction is of great significance for energy conservation in HVAC systems. Due to the visible and complicated time delay between influencing factors and building thermal load, ensuring the consistency of time variation between feature variables and load in prediction is chall...
+
+13. [attachment] PDF -  ()
+   摘要摘录: 无摘要
+
+14. [journalArticle] Machine Learning Approach to Predict Building Thermal Load Considering Feature Variable Dimensions: An Office Building Case Study - Chen (2023)
+   摘要摘录: AbstractAn accurate and fast building load prediction model is critically important for guiding building energy system design, optimizing operational parameters, and balancing a power grid between energy supply and demand. A physics-based simulation tool is traditionally used to provide the building...
+
+15. [attachment] PDF -  ()
+   摘要摘录: 无摘要
+
+16. [attachment] PDF -  ()
+   摘要摘录: 无摘要
+
+17. [attachment] PDF -  ()
+   摘要摘录: 无摘要
+
+18. [journalArticle] Building thermal load prediction through shallow machine learning and deep learning - Wang (04/2)
+   摘要摘录: Building thermal load prediction informs the optimization of cooling plant and thermal energy storage. Physicsbased prediction models of building thermal load are constrained by the model and input complexity. In this study, we developed 12 data-driven models (7 shallow learning, 2 deep learning, an...
+
+19. [journalArticle] Building Cooling Load Prediction Based on GWO-CNN-LSTM - Zhang (2026)
+   摘要摘录: Accurate prediction of building cooling load is crucial for enhancing energy efficiency and optimizing the operation of Heating, Ventilation, and Air ......
+
+20. [journalArticle] Evaluation of load forecasting using different models - Panda (12/2)
+   摘要摘录: This paper addresses a new prediction of load technique that joins the adaptability of RNNs with the capabilities of temporal modelling of Kolmogorov–Arnold Recurrent with good accuracy, because in energy management, load forecasting is essential since it has a direct effect on grid stability, opera...

@@ -1,0 +1,36 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 日志文件
+*.log
+
+# 数据文件 (太大，不适合放在 Git 里)
+train_data/
+test_data/
+data_processing/
+
+# 模型输出/结果目录 (可以按需调整)
+output/
+output_excel*/
+output_cross_building_*/
+result*/
+catboost_info/
+optuna/
+
+# 图表输出
+figures/
+
+# Excel 数据文件
+*.xlsx
+
+# VS Code 配置
+.vscode/
+
+# OS 文件
+Thumbs.db
+.DS_Store
+
+# 临时/测试文件
+tmp_*.py

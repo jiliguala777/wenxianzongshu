@@ -1,0 +1,353 @@
+================================================================================
+[1] Nonlinear autoregressive and random forest approaches to forecasting electricity load for utility energy management systems
+    Authors: Ahmad, Chen
+    Year: 2019
+    Journal: Sustainable Cities and Society
+    DOI: 10.1016/J.SCS.2018.12.013
+    Abstract: 
+
+================================================================================
+[2] Probabilistic individual load forecasting using pinball loss guided LSTM
+    Authors: Wang, Gan, Sun, Zhang, Lu, Kang
+    Year: 2019
+    Journal: Applied Energy
+    DOI: 10.1016/J.APENERGY.2018.10.078
+    Abstract: 
+
+================================================================================
+[3] Quantification of electricity flexibility in demand response: Office building case study
+    Authors: Chen, Chen, Xu, Li, Sha, Yang, Li, Hu
+    Year: 2019
+    Journal: Energy
+    DOI: 10.1016/j.energy.2019.116054
+    Abstract: 
+
+================================================================================
+[4] Multi-criteria comprehensive study on predictive algorithm of hourly heating energy consumption for residential buildings
+    Authors: Wang, Lu, Li
+    Year: 2019
+    Journal: Sustainable Cities and Society
+    DOI: 10.1016/J.SCS.2019.101623
+    Abstract: 
+
+================================================================================
+[5] Tuning machine learning models for prediction of building energy loads
+    Authors: Seyedzadeh, Pour Rahimian, Rastogi, Glesk
+    Year: 2019
+    Journal: Sustainable Cities and Society
+    DOI: 10.1016/J.SCS.2019.101484
+    Abstract: 
+
+================================================================================
+[6] Data fusion in predicting internal heat gains for office buildings through a deep learning approach
+    Authors: Wang, Hong, Piette
+    Year: 2019
+    Journal: Applied Energy
+    DOI: 10.1016/J.APENERGY.2019.02.066
+    Abstract: 
+
+================================================================================
+[7] Predictive modelling for solar thermal energy systems: A comparison of support vector regression, random forest, extra trees and regression trees
+    Authors: Ahmad, Reynolds, Rezgui
+    Year: 2018
+    Journal: Journal of Cleaner Production
+    DOI: 10.1016/J.JCLEPRO.2018.08.207
+    Abstract: 
+
+================================================================================
+[8] A novel method based on extreme learning machine to predict heating and cooling load through design and structural attributes
+    Authors: Kumar, Pal, Singh
+    Year: 2018
+    Journal: Energy and Buildings
+    DOI: 10.1016/J.ENBUILD.2018.06.056
+    Abstract: 
+
+================================================================================
+[9] Machine learning-based thermal response time ahead energy demand prediction for building heating systems
+    Authors: Guo, Wang, Chen, Li, Liu, Xu, Huang, Huang
+    Year: 2018
+    Journal: Applied Energy
+    DOI: 10.1016/J.APENERGY.2018.03.125
+    Abstract: 
+
+================================================================================
+[10] Validation of dynamic building energy simulation tools based on a real test-box with thermally activated building systems (TABS)
+    Authors: Nageler, Schweiger, Pichler, Brandl, Mach, Heimrath, Schranzhofer, Hochenauer
+    Year: 2018
+    Journal: Energy and Buildings
+    DOI: 10.1016/J.ENBUILD.2018.03.025
+    Abstract: 
+
+================================================================================
+[11] A data-driven interval forecasting model for building energy prediction using attention-based LSTM and fuzzy information granulation
+    Authors: Li, Tong, Tong, Westerdahl
+    Year: 2022
+    Journal: Sustainable Cities and Society
+    DOI: 10.1016/j.scs.2021.103481
+    Abstract: 
+
+================================================================================
+[12] Times series forecasting for urban building energy consumption based on graph convolutional network
+    Authors: Hu, Cheng, Wang, Chen, Zhao, Dai
+    Year: 2022
+    Journal: Applied Energy
+    DOI: 10.1016/j.apenergy.2021.118231
+    Abstract: 
+
+================================================================================
+[13] Support vector regression with asymmetric loss for optimal electric load forecasting
+    Authors: Wu, Wang, Tian, Burrage, Cao
+    Year: 2021
+    Journal: Energy
+    DOI: 10.1016/J.ENERGY.2021.119969
+    Abstract: 
+
+================================================================================
+[14] Electrical load prediction of healthcare buildings through single and ensemble learning
+    Authors: Cao, Li, Zhang, Jiang, Han, Wei
+    Year: 2020
+    Journal: Energy Reports
+    DOI: 10.1016/j.egyr.2020.10.005
+    Abstract: 
+
+================================================================================
+[15] On the long-term density prediction of peak electricity load with demand side management in buildings
+    Authors: Jang, Byon, Jahani, Cetin
+    Year: 2020
+    Journal: Energy and Buildings
+    DOI: 10.1016/j.enbuild.2020.110450
+    Abstract: 
+
+================================================================================
+[16] Probabilistic electrical load forecasting for buildings using Bayesian deep neural networks
+    Authors: Xu, Hu, Fan
+    Year: 2022
+    Journal: Journal of Building Engineering
+    DOI: 10.1016/j.jobe.2021.103853
+    Abstract: 
+
+================================================================================
+[17] Building energy consumption prediction for residential buildings using deep learning and other machine learning techniques
+    Authors: Olu-Ajayi, Alaka, Sulaimon, Sunmola, Ajayi
+    Year: 2022
+    Journal: Journal of Building Engineering
+    DOI: 10.1016/j.jobe.2021.103406
+    Abstract: 
+
+================================================================================
+[18] Robust building energy consumption forecasting using an online learning approach with R ranger
+    Authors: Moon, Park, Rho, Hwang
+    Year: 2022
+    Journal: Journal of Building Engineering
+    DOI: 10.1016/j.jobe.2021.103851
+    Abstract: 
+
+================================================================================
+[19] Artificial intelligence for load forecasting: A stacking learning approach based on ensemble diversity regularization
+    Authors: Shi, Li, Yan
+    Year: 2023
+    Journal: Energy
+    DOI: 10.1016/j.energy.2022.125295
+    Abstract: 
+
+================================================================================
+[20] Data-driven estimation of building energy consumption and GHG emissions using explainable artificial intelligence
+    Authors: Zhang, Teoh, Wu, Chen, Zhang
+    Year: 2023
+    Journal: Energy
+    DOI: 10.1016/j.energy.2022.125468
+    Abstract: 
+
+================================================================================
+[21] Residential Building Heating Load Prediction using Deep Learning TabNet Model
+    Authors: Qasim Mustafa Zainel
+    Year: 
+    Journal: Journal of Electrical Systems
+    DOI: 10.52783/jes.7733
+    Abstract: 
+
+================================================================================
+[22] Seasonal heating performance prediction of air-to-water heat pumps based on short-term dynamic monitoring
+    Authors: Sun, Wang, Li, Xu, Yang, Yang
+    Year: 12/2
+    Journal: Renewable Energy
+    DOI: 10.1016/j.renene.2021.08.130
+    Abstract: Air-to-water heat pumps (AWHPs) utilize renewable energy and have found worldwide applications, with the seasonal coefﬁcient of performance (SCOP) as a key index. Considering reliability and costs, short-term dynamic monitoring combined with regression analysis and extrapolation is used for predicting SCOP. Different regression models are being researched. A statistical analysis method is proposed to work out the optimal scheme. A series of prediction models with different independent variables, ﬁtting methods and training dataset acquisition methods are discussed. Two indicators, the qualiﬁca
+
+================================================================================
+[23] Research on building energy consumption prediction algorithm based on customized deep learning model
+    Authors: Liang, Chen
+    Year: 2025
+    Journal: Energy Informatics
+    DOI: 10.1186/s42162-025-00483-y
+    Abstract: Forecasting energy usage in buildings is essential for implementing energy saving measures. Precisely forecasting building energy use is difficult due to uncertainty and noise disruption.To achieve enhanced accuracy in predicting energy use in buildings, a deep learning approach is proposed. This paper proposes a customized convolutional neural network with Q-Learning (CCNN-QL) based reinforcement learning algorithm for predicting energy consumption in building.The suggested CCNN-QL model offers an auto-learning feature that predicts building energy consumption through an automated method, con
+
+================================================================================
+[24] Intelligent deep learning techniques for energy consumption forecasting in smart buildings: a review
+    Authors: Mathumitha, Rathika, Manimala
+    Year: 2024
+    Journal: Artificial Intelligence Review
+    DOI: 10.1007/s10462-023-10660-8
+    Abstract: Abstract
+            Urbanization increases electricity demand due to population growth and economic activity. To meet consumer’s demands at all times, it is necessary to predict the future building energy consumption. Power Engineers could exploit the enormous amount of energy-related data from smart meters to plan power sector expansion. Researchers have made many experiments to address the supply and demand imbalance by accurately predicting the energy consumption. This paper presents a comprehensive literature review of forecasting methodologies used by researchers for energy consumption i
+
+================================================================================
+[25] A short-term building cooling load prediction method using deep learning algorithms
+    Authors: Fan, Xiao, Zhao
+    Year: 06/2
+    Journal: Applied Energy
+    DOI: 10.1016/j.apenergy.2017.03.064
+    Abstract: Short-term building cooling load prediction is the essential foundation for many building energy management tasks, such as fault detection and diagnosis, demand-side management and control optimization. Conventional methods, which heavily rely on physical principles, have limited power in practice as their performance is subject to many physical assumptions. By contrast, data-driven methods have gained huge interests due to their ﬂexibility in model development and the rich data available in modern buildings. The rapid development in data science has provided advanced data analytics to tackle 
+
+================================================================================
+[26] Multi-step-ahead prediction of thermal load in regional energy system using deep learning method
+    Authors: Lu, Tian, Zhou, Liu
+    Year: 02/2
+    Journal: Energy and Buildings
+    DOI: 10.1016/j.enbuild.2020.110658
+    Abstract: Accurate and reliable multi-step-ahead thermal load prediction is generally considered as the basis of model predictive control and multi-energy dispatch of building energy systems. Conventional approaches to future load time series prediction rely either on iterative one-step-ahead predictors or direct predictors, which ignores the temporal dependency between successive loads in time-delay building energy systems. This study, therefore, proposes a temporal attention encoder-decoder network (TA-EDN) model to improve the accuracy of multi-step-ahead thermal load prediction with the following th
+
+================================================================================
+[27] Building thermal load prediction using deep learning method considering time-shifting correlation in feature variables
+    Authors: Lv, Yuan, Lei, Zheng, Luo
+    Year: 12/2
+    Journal: Journal of Building Engineering
+    DOI: 10.1016/j.jobe.2022.105316
+    Abstract: Building thermal load prediction is of great significance for energy conservation in HVAC systems. Due to the visible and complicated time delay between influencing factors and building thermal load, ensuring the consistency of time variation between feature variables and load in prediction is challenging. In this paper, the time-shifting correlation of feature variables to building thermal load was quantified, and the bidirectional network structure was introduced to develop prediction models to solve the forecasting delay issue of algorithms. The performance of four load prediction models wa
+
+================================================================================
+[28] Machine Learning Approach to Predict Building Thermal Load Considering Feature Variable Dimensions: An Office Building Case Study
+    Authors: Chen, Ye, Liu, Zhang, Li, Mohtaram
+    Year: 2023
+    Journal: Buildings
+    DOI: 10.3390/buildings13020312
+    Abstract: AbstractAn accurate and fast building load prediction model is critically important for guiding building energy system design, optimizing operational parameters, and balancing a power grid between energy supply and demand. A physics-based simulation tool is traditionally used to provide the building load demand; however, it is constrained by its complex model development process and requirement for engineering judgments. Machine learning algorithms (i.e., data-driven models) based on big data can bridge this gap. In this study, we used the massive energy data generated by a physics-based tool 
+
+================================================================================
+[29] Building thermal load prediction through shallow machine learning and deep learning
+    Authors: Wang, Hong, Piette
+    Year: 04/2
+    Journal: Applied Energy
+    DOI: 10.1016/j.apenergy.2020.114683
+    Abstract: Building thermal load prediction informs the optimization of cooling plant and thermal energy storage. Physicsbased prediction models of building thermal load are constrained by the model and input complexity. In this study, we developed 12 data-driven models (7 shallow learning, 2 deep learning, and 3 heuristic methods) to predict building thermal load and compared shallow machine learning and deep learning. The 12 prediction models were compared with the measured cooling demand. It was found XGBoost (Extreme Gradient Boost) and LSTM (Long Short Term Memory) provided the most accurate load pr
+
+================================================================================
+[30] Building Cooling Load Prediction Based on GWO-CNN-LSTM
+    Authors: Zhang, Zhang, Ma, Liu
+    Year: 2026
+    Journal: Energies
+    DOI: 10.3390/en19020498
+    Abstract: Accurate prediction of building cooling load is crucial for enhancing energy efficiency and optimizing the operation of Heating, Ventilation, and Air ...
+
+================================================================================
+[31] Evaluation of load forecasting using different models
+    Authors: Panda, Dey
+    Year: 12/2
+    Journal: Measurement: Energy
+    DOI: 10.1016/j.meaene.2025.100071
+    Abstract: This paper addresses a new prediction of load technique that joins the adaptability of RNNs with the capabilities of temporal modelling of Kolmogorov–Arnold Recurrent with good accuracy, because in energy management, load forecasting is essential since it has a direct effect on grid stability, operational effectiveness, cost containment, and environmental sustainability. While advanced Networks of Recurrent Neural (RNNs) like Networks of Long Short (LSTMs) have confirmed important progress in this area, conventional Vanilla RNNs struggle with problems like vanishing and exploding gradients. Ho
+
+================================================================================
+[32] A hybrid CNN-GRU based probabilistic model for load forecasting from individual household to commercial building
+    Authors: Chiu, Hsu, Chen, Wen
+    Year: 10/2
+    Journal: Energy Reports
+    DOI: 10.1016/j.egyr.2023.05.090
+    Abstract: In load forecasting, build load is relatively difficult to predict due to its variability and uncertainty. This study intends to develop a hybrid deep learning models and quantile regression loss function for building load prediction. Then, through the numerical study for the individual and commercial building, it is provided to demonstrate the practicality of proposed method which showed the accuracy with lower loss than existing models. In academic contribution, this study proves that Convolutional Neural Network (CNN) can extract useful information from high uncertainty power load, and Gate
+
+================================================================================
+[33] Heat load prediction model based on LSTM-GRU neural network method
+    Authors: Fan, Li, Wang, Zhang, Wu
+    Year: 11/2
+    Journal: Journal of Building Engineering
+    DOI: 10.1016/j.jobe.2025.114456
+    Abstract: With the development of intelligent technology, intelligent heating system has become an inevitable trend to achieve low-carbon, comfortable and efficient heating. Accurate and quick prediction of the heat load is one of the key parts of intelligent heating. A load prediction model is established consisting heating stations load model and pipeline networks response model with LSTM-GRU neural network method. Current load prediction methods for heating systems are reviewed. A combination of long short-term memory neural network and gated recurrent unit neural network (LSTM-GRU) method is propose
+
+================================================================================
+[34] A review of machine learning in building load prediction
+    Authors: Zhang, Wen, Li, Chen, Ye, Fu, Livingood
+    Year: 03/2
+    Journal: Applied Energy
+    DOI: 10.1016/j.apenergy.2021.116452
+    Abstract: The surge of machine learning and increasing data accessibility in buildings provide great opportunities for applying machine learning to building energy system modeling and analysis. Building load prediction is one of the most critical components for many building control and analytics activities, as well as grid-interactive and energy efficiency building operation. While a large number of research papers exist on the topic of machinelearning-based building load prediction, a comprehensive review from the perspective of machine learning is missing. In this paper, we review the application of 
+
+================================================================================
+[35] Machine learning in flight parameter-based structural load prediction: A review and framework proposal
+    Authors: Huang, Zuo, Guo, Wang, Tian
+    Year: 11/2
+    Journal: Progress in Aerospace Sciences
+    DOI: 10.1016/j.paerosci.2025.101145
+    Abstract: Flight Parameter-based Structural Load Prediction (FP-SLP) is a key technology for Structural Health Monitoring (SHM) and remaining life estimation of in-service aircraft and flight vehicles. With the continuous development of Machine Learning (ML), FP-SLP has gained powerful assistance. However, in engineering application of FPSLP, ML technology faces bottlenecks such as fragmentation and data scarcity, which severely constrain its further development and application. This paper aims to conduct a systematic review of ML research and applications in FP-SLP related fields, establish a new advan
+
+================================================================================
+[36] Data-driven building load prediction and large language models: Comprehensive overview
+    Authors: Zhang
+    Year: 2025
+    Journal: 
+    DOI: 
+    Abstract: Building load forecasting is essential for optimizing the architectural design and managing energy efficiently, enhancing the performance of Heating, Ventilation, and Air Conditioning systems, and enhancing occupant comfort. With advancements in data science and machine learning, the focus on predicting building loads through data analysis has significantly intensified as a research domain. However, previous studies have typically faced challenges such as data scarcity, improper feature extraction methods, and weak model generalization capabilities. To gain a deeper understanding of these issu
+
+================================================================================
+[37] Advanced forecasting of building energy loads with XGBoost and metaheuristic algorithms integration
+    Authors: Mustaffa, Sulaiman
+    Year: 12/2
+    Journal: Energy Storage and Saving
+    DOI: 10.1016/j.enss.2025.03.005
+    Abstract: Accurate forecasting of cooling and heating loads in buildings is vital for effective energy management, cost efficiency, and environmental sustainability. However, traditional forecasting models often face limitations in capturing the complex and non-linear characteristics of building energy consumption patterns. To address this challenge, this study proposes a hybrid predictive approach by integrating eXtreme gradient boosting (XGBoost) with eight metaheuristic optimization algorithms. The selected algorithms are ant colony optimization (ACO), barnacles mating optimizer (BMO), genetic algori
+
+================================================================================
+[38] A novel heat load prediction model of district heating system based on hybrid whale optimization algorithm (WOA) and CNN-LSTM with attention mechanism
+    Authors: Cui, Zhu, Jia, Wang, Wu
+    Year: 12/2
+    Journal: Energy
+    DOI: 10.1016/j.energy.2024.133536
+    Abstract: Machine learning models, particularly long short-term memory (LSTM) networks, have been extensively employed for heat load prediction in district heating systems (DHS). Nevertheless, the over-reliance on default hyperparameter settings in most methods hinders further enhancement of prediction accuracy. A novel load prediction model is presented, which integrates the whale optimization algorithm (WOA) to refine the hyperparameters of an LSTM model bolstered by an attention mechanism (ATT) and convolutional neural network (CNN). Three hybrid models (WOA-CNN-ATT-LSTM, PSO-CNN-ATT-LSTM and GA-CNN-
+
+================================================================================
+[39] A novel Transformer-based network forecasting method for building cooling loads
+    Authors: Li, Su, Bi, Lu, Sun
+    Year: 10/2
+    Journal: Energy and Buildings
+    DOI: 10.1016/j.enbuild.2023.113409
+    Abstract: For cooling equipment management and scheduling optimization, accurate building cooling load forecasting technology is crucial. Currently, the physics-based forecasting models are too complex to achieve, and existing shallow-machine and deep learning algorithms are difficult to capture and retain sequential information from historical building cooling loads, leading to insufficient prediction accuracy. This paper considered the dependency relationship between time-series information in load data and proposed a building load prediction model based on a transformer network to improve the accurac
+
+================================================================================
+[40] An Attention-Based Multilayer GRU Model for Multistep-Ahead Short-Term Load Forecasting
+    Authors: Jung, Moon, Park, Hwang
+    Year: 2021
+    Journal: Sensors
+    DOI: 10.3390/s21051639
+    Abstract: 
+
+================================================================================
+[41] Improved Harris Hawks Optimization with Hybrid Deep Learning Based Heating and Cooling Load Prediction on residential buildings
+    Authors: Kavitha, Thiagarajan, Priya, Anand, Al-Ammar, Santhamoorthy, Chandramohan
+    Year: 12/2
+    Journal: Chemosphere
+    DOI: 10.1016/j.chemosphere.2022.136525
+    Abstract: 
+
+================================================================================
+[42] Predictive model of cooling load for ice storage air-conditioning system by using GBDT
+    Authors: Zhang, Yu, Zhao, Zhou
+    Year: 11/2
+    Journal: Energy Reports
+    DOI: 10.1016/j.egyr.2021.03.017
+    Abstract: 
+
+================================================================================
+[43] Predicting the consumed heating energy at residential buildings using a combination of categorical boosting (CatBoost) and Meta heuristics algorithms
+    Authors: Dasi, Ying, Yang
+    Year: 07/2
+    Journal: Journal of Building Engineering
+    DOI: 10.1016/j.jobe.2023.106584
+    Abstract: The main purpose of this study is to investigate the amount of the daily consumed heating at residential buildings. In order to improve the predictions, the Categorical Boosting (CatBoost) method combined with six other meta-heuristics algorithms, and six different hybrid models were made. During the network training, the K-Fold cross validation algorithm has been used to prevent overfitting. Also, characteristics of the building as well as the temperature outside the building are considered as the main inputs of the problem. The results showed that the proposed hybrid model can improve the pr
+
+================================================================================
+[44] Prediction of heating and cooling loads based on light gradient boosting machine algorithms
+    Authors: Guo, Yun, Meng, He, Ye, Zhao, Jia, Yang
+    Year: 05/2
+    Journal: Building and Environment
+    DOI: 10.1016/j.buildenv.2023.110252
+    Abstract: Machine learning models have been widely used to study the prediction of heating and cooling loads in residential buildings. However, most of these methods use the default hyperparameters, resulting in inaccurate prediction accuracy. In this work, based on hyperparametric optimization algorithms of random search (Random), grid search (Grid), covariance matrix adaptive evolution strategy (CMA-ES), and tree-structured parzen estimator (TPE), were combined with the light gradient boosting machine (LightGBM) model, to construct four hybrid models (Random-LightGBM, Grid-LightGBM, CMA-ES-LightGBM an
+
